@@ -1,0 +1,23 @@
+{
+  "name": "teamate",
+  "productName": "TeaMate",
+  "version": "1.0.0",
+  "description": "TeaMate: tiny routines and a calm focus loop. By Créatif Tea.",
+  "author": "Créatif Tea",
+  "homepage": "https://tea.creatif.lu/app/",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "scripts": { "dist": "electron-builder --linux --win --mac" },
+  "devDependencies": { "electron": "^39.0.0", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "lu.creatif.teamate",
+    "productName": "TeaMate",
+    "artifactName": "TeaMate-${version}-${os}-${arch}.${ext}",
+    "files": ["main.js", "package.json"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "linux": { "target": ["AppImage", "deb"], "category": "Utility", "icon": "build/icon.png", "maintainer": "Créatif Tea <tea@creatif.lu>" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "TeaMate-Setup-${version}.${ext}" },
+    "mac": { "target": [{ "target": "zip", "arch": ["universal"] }], "icon": "build/icon.png", "category": "public.app-category.lifestyle", "identity": null }
+  }
+}
